@@ -1,39 +1,39 @@
-# PTT da Linux for Zello Work
+# PTT da Linux per Zello Work
 
-[Leggi in italiano](README.it.md)
+[Read in English](README.en.md)
 
-PTT da Linux is a desktop app for talking and listening on a Zello Work channel. It comes as an x86_64 AppImage and uses GTK 3, WebKitGTK 4.1 and `pacat` for audio output. It was tested on KDE neon.
+PTT da Linux è un’app desktop per parlare e ascoltare su un canale Zello Work. È distribuita come AppImage x86_64 e usa GTK 3, WebKitGTK 4.1 e `pacat` per l’uscita audio. È stata provata su KDE neon.
 
-![PTT da Linux desktop window with the channel sign-in form and Talk button](./demo.png)
+![Finestra di PTT da Linux con il modulo di accesso al canale e il pulsante Parla](./demo.png)
 
-## Get on the air
+## Parlare sul canale
 
-Download `PTT-Zello-Work-0.1.10-x86_64.AppImage` from the project releases. Make it executable and open it from your file manager. The AppImage includes its interface files and opens its own window. [GitHub Releases](https://github.com/111blackeagle111/zello-ptt-linux/releases)
+Scarica `PTT-Zello-Work-0.1.10-x86_64.AppImage` dalle release del progetto. Rendila eseguibile e aprila dal gestore file. L’AppImage contiene i file dell’interfaccia e si apre in una finestra propria. [Release su GitHub](https://github.com/111blackeagle111/zello-ptt-linux/releases)
 
-From the download directory, you can also launch it from a terminal.
+Puoi avviarla anche da terminale, dalla cartella in cui l’hai scaricata.
 
 ```bash
 chmod +x ./PTT-Zello-Work-0.1.10-x86_64.AppImage
 ./PTT-Zello-Work-0.1.10-x86_64.AppImage
 ```
 
-Enter your network name without `.zellowork.com`, your username and password, and the exact channel name. Once the channel is **Online**, hold **Talk** and wait for **Transmitting. Speak now.** Release the button when you're done. You can also hold Space or Enter while the Talk button has focus. The first time you try to transmit, the app asks for microphone access. Grant it, then press **Talk** again.
+Inserisci il nome della rete senza `.zellowork.com`, il tuo nome utente, la password e il nome esatto del canale. Quando il canale è **Online**, tieni premuto **Parla** e aspetta il messaggio **Parla ora**. Rilascia il pulsante quando hai finito. Se il pulsante è selezionato, puoi tenere premuto anche Spazio o Invio. Al primo tentativo l’app chiede il permesso di usare il microfono. Dopo averlo concesso, premi di nuovo **Parla**.
 
-If you use the same channel regularly, **Save profile** keeps the network, username and channel on this PC. Enter your password again when you connect. **Mini mode** keeps the channel name, status and Talk button in a smaller window. Select **Expand** to return to the full radio view.
+Se usi spesso lo stesso canale, **Salva profilo** memorizza rete, utente e canale su questo PC. Quando ti colleghi, inserisci di nuovo la password. **Modalità mini** tiene il canale, lo stato e il pulsante Parla in una finestra più piccola. Con **Espandi** torni alla vista completa.
 
-The app follows your system language on first launch and falls back to English if needed. Pick a different language from the **Language** menu and the app will remember it. Italian, English, French, Spanish, German and Portuguese are available.
+Al primo avvio l’app usa la lingua del sistema, se disponibile, oppure l’inglese. Puoi cambiarla dal menu **Lingua**. L’app ricorda la scelta. Sono disponibili italiano, inglese, francese, spagnolo, tedesco e portoghese.
 
-To check both directions, join a test channel with someone using the official Zello app. Send a short message from Linux and have them reply.
+Per controllare ricezione e trasmissione, entra in un canale di prova con qualcuno che usa l’app ufficiale Zello. Invia un breve messaggio da Linux e chiedi una risposta.
 
-## Build from source
+## Compilare dai sorgenti
 
-On Debian or Ubuntu, install the build dependencies.
+Su Debian e Ubuntu, installa le dipendenze di compilazione.
 
 ```bash
 sudo apt install build-essential pkg-config python3 libwebkit2gtk-4.1-dev libsoup-3.0-dev squashfs-tools
 ```
 
-Open a terminal at the root of the source checkout. Download the 0.1.10 AppImage into `~/Downloads` and adjust `base` if you saved it elsewhere. The commands below extract the matching runtime and the editable interface files into a temporary directory, then compile a new AppImage from the current desktop sources. [GitHub Releases](https://github.com/111blackeagle111/zello-ptt-linux/releases)
+Apri un terminale nella cartella principale del progetto. Scarica l’AppImage 0.1.10 in `~/Downloads` e adatta `base` se l’hai salvata altrove. Questi comandi estraggono il runtime e i file modificabili dell’interfaccia in una directory temporanea, poi compilano una nuova AppImage dai sorgenti desktop. [Release su GitHub](https://github.com/111blackeagle111/zello-ptt-linux/releases)
 
 ```bash
 base="$HOME/Downloads/PTT-Zello-Work-0.1.10-x86_64.AppImage"
@@ -47,15 +47,15 @@ export PTT_UI_ASSETS_DIR="$build_dir/extracted/usr/share/ptt-da-linux/web"
 ./desktop/build-appimage.sh "$build_dir/runtime-x86_64" "$PWD/PTT-Zello-Work-local-x86_64.AppImage"
 ```
 
-Edit the Linux code in `desktop/` and the interface files in `$PTT_UI_ASSETS_DIR`. After editing, rerun the last command in the same terminal to rebuild. The resulting `PTT-Zello-Work-local-x86_64.AppImage` opens directly from the file manager.
+Modifica il codice Linux in `desktop/` e i file dell’interfaccia in `$PTT_UI_ASSETS_DIR`. Per ricompilare dopo le modifiche, riesegui l’ultimo comando nello stesso terminale. Puoi aprire `PTT-Zello-Work-local-x86_64.AppImage` dal gestore file.
 
-With Node.js installed, run `./tests/run.sh` in the same terminal to check playback, recovery from playback errors and profile storage. The tests use simulated audio output.
+Con Node.js installato, esegui `./tests/run.sh` nello stesso terminale per controllare la riproduzione, il recupero dagli errori audio e il salvataggio dei profili. I test usano un’uscita audio simulata.
 
-The app sends your sign-in details directly to Zello Work over a secure WebSocket. The included Zello Channels SDK comes from commit `4658469`. Its license is at `$PTT_UI_ASSETS_DIR/sdk/LICENSE.txt`. [Zello Channels SDK](https://github.com/zelloptt/zello-channel-api/tree/4658469e35701994b89e14ef5ab9d69c9c2ee712/sdks/js/dist)
+L’app invia le credenziali direttamente a Zello Work tramite un WebSocket sicuro. Lo SDK Zello Channels incluso proviene dal commit `4658469` e la sua licenza si trova in `$PTT_UI_ASSETS_DIR/sdk/LICENSE.txt`. [SDK Zello Channels](https://github.com/zelloptt/zello-channel-api/tree/4658469e35701994b89e14ef5ab9d69c9c2ee712/sdks/js/dist)
 
-## Diagnose clipped audio
+## Diagnostica dell’audio tagliato
 
-Close the app and reopen it from the download directory with audio diagnostics enabled. Receive one message and send one, then close the app. The log captures packet counts, sample counts and timing. Voice and credentials stay out of the log.
+Chiudi l’app e riaprila da terminale, dalla cartella in cui l’hai scaricata, con la diagnostica attiva. Ricevi un messaggio e inviane uno, poi chiudi l’app. Il log raccoglie tempi, conteggi dei pacchetti e dei campioni. Voce e credenziali restano fuori dal log.
 
 ```bash
 (
@@ -64,7 +64,7 @@ Close the app and reopen it from the download directory with audio diagnostics e
 )
 ```
 
-To hear a synthetic replay using the recorded timing and the startup buffer, run the command below. It writes its results to `~/Downloads/zello-riproduzione-buffer.log`.
+Dalla cartella principale del progetto, questo comando riproduce un suono sintetico usando i tempi registrati e il buffer di avvio. Il risultato viene scritto in `~/Downloads/zello-riproduzione-buffer.log`.
 
 ```bash
 python3 ./tests/replay-rx-timing.py --verifica-buffer --log "$HOME/Downloads/zello-audio-nuovo.log"
