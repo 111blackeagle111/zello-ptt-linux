@@ -5,8 +5,8 @@
 #include "playback.h"
 #include "preferences.h"
 
-#define APP_NAME "PTT da Linux"
-#define APP_VERSION "0.1.10"
+#define APP_NAME "Zello PTT Linux"
+#define APP_VERSION "0.1.11"
 
 typedef struct {
     GtkWidget *window;

@@ -4,7 +4,7 @@ set -euo pipefail
 source_dir=$(cd -- "$(dirname -- "$0")" && pwd)
 project_dir=$(dirname -- "$source_dir")
 runtime=${1:?Passa il percorso del runtime ufficiale AppImage type 2 per x86_64}
-output=${2:-"$project_dir/PTT-Zello-Work-0.1.10-x86_64.AppImage"}
+output=${2:-"$project_dir/Zello-PTT-Linux-0.1.11-x86_64.AppImage"}
 ui_assets=${PTT_UI_ASSETS_DIR:?Imposta PTT_UI_ASSETS_DIR al percorso della cartella dell’interfaccia esterna al repository}
 
 if [[ $(uname -m) != x86_64 || ! -x $runtime ]]; then

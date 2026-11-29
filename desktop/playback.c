@@ -217,7 +217,7 @@ static Track *start_track(Playback *playback, guint32 id, guint rate) {
         : G_SUBPROCESS_FLAGS_STDIN_PIPE | G_SUBPROCESS_FLAGS_STDERR_SILENCE;
     GSubprocess *process = g_subprocess_new(flags, NULL,
         "pacat", "--playback", "--raw", "--format=float32le", rate_arg, "--channels=1",
-        "--latency-msec=120", "--client-name=PTT da Linux", "--stream-name=Ricezione Zello Work",
+        "--latency-msec=120", "--client-name=Zello PTT Linux", "--stream-name=Ricezione Zello Work",
         playback->diagnostics ? "--verbose" : NULL, NULL);
     if (!process) {
         report_track_failure(playback, id);

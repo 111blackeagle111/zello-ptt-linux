@@ -65,7 +65,7 @@ def chunks(data, rate, offsets):
 
 def play(pacat, rate, blocks, label, log):
     command = [pacat, "--playback", "--raw", "--format=float32le", f"--rate={rate}", "--channels=1",
-               "--latency-msec=120", "--client-name=PTT da Linux", "--stream-name=Ricezione Zello Work", "--verbose"]
+               "--latency-msec=120", "--client-name=Zello PTT Linux", "--stream-name=Ricezione Zello Work", "--verbose"]
     print(f"{label}. Ascolta i tre toni acuti finali.", flush=True)
     with tempfile.TemporaryFile() as stderr:
         with subprocess.Popen(command, stdin=subprocess.PIPE, stderr=stderr) as player:
