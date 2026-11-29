@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=PTT da Linux
+Comment=Parla e ascolta sui canali Zello Work
+Exec=ptt-da-linux
+Icon=ptt-da-linux
+Terminal=false
+Categories=Network;InstantMessaging;

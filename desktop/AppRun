@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+appdir=${APPDIR:-"$(dirname "$(readlink -f "$0")")"}
+export PTT_WEB_ROOT="$appdir/usr/share/ptt-da-linux/web"
+export PTT_APP_ICON="$appdir/ptt-da-linux.png"
+exec "$appdir/usr/bin/ptt-da-linux" "$@"
